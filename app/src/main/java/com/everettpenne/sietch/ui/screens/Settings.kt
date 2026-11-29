@@ -40,6 +40,10 @@ fun SettingsScreen(onBack: () -> Unit) {
                 NavRow(Icons.Rounded.PermMedia, "Photos, videos and audio", if (access.media) "Allowed" else "Not allowed. Tap to allow") { if (!access.media) mediaLauncher.launch(Access.mediaPermissions) }
                 NavRow(Icons.Rounded.FolderOpen, "All files access", if (access.allFiles) "Allowed. Tap to review" else "Not allowed. Tap to allow") { runCatching { context.startActivity(Access.allFilesIntent(context)) } }
             }
+            // The suite's look (Uno Launcher's): Standard, Frosted Glass, Hyper Glass, and Reduce Transparency.
+            Group("Look", footer = "The same looks as Uno Launcher. Reduce Transparency draws plain cards instead of glass, in every look.") {
+                com.everettpenne.glass.GlassLookRows(com.everettpenne.glass.rememberGlassLookSetting())
+            }
             Group("Browsing") {
                 SwitchRow(Icons.Rounded.Folder, "Folders first", foldersFirst, graph.settings::setFoldersFirst)
                 SwitchRow(Icons.Rounded.Visibility, "Show hidden files", showHidden, graph.settings::setShowHidden)
