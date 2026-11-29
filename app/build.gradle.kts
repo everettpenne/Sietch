@@ -22,8 +22,9 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     signingConfigs {
-        // The debug keystore lives in the repo root so local builds work even when $HOME/.android is not writable.
-        getByName("debug") {
+        // A debug keystore in the repo root (not committed) is used when there is one, so local builds work even when $HOME/.android is not
+        // writable; without it (a fresh clone) Android's own debug key is used.
+        if (rootProject.file("debug.keystore").exists()) getByName("debug") {
             storeFile = rootProject.file("debug.keystore")
             storePassword = "android"; keyAlias = "androiddebugkey"; keyPassword = "android"
         }

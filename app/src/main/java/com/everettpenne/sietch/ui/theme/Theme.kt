@@ -21,4 +21,4 @@ object Sietch {
 
 @Composable
 fun SietchTheme(content: @Composable () -> Unit) =
-    GlassTheme(GlassColors(accent = Sietch.accent, red = Sietch.red, green = Sietch.green), content)
+    GlassTheme(GlassColors(accent = Sietch.accent, red = Sietch.red, green = Sietch.green), appearance = com.everettpenne.glass.rememberGlassLookSetting().appearance, content = content)

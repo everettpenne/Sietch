@@ -49,7 +49,7 @@ fun LoadingRow() = com.everettpenne.glass.GlassSkeleton(count = 3, rowHeight = 5
 @Composable
 fun Msg(text: String, modifier: Modifier = Modifier) {
     val ink = glassPalette().ink
-    Box(modifier.glassSurface(RoundedCornerShape(percent = 50), blurRadius = 8f, lensHeight = 10f, lensAmount = 20f, shadowed = true)) {
+    Box(modifier.glassSurface(role = com.everettpenne.glass.GlassRole.CHROME, shape = RoundedCornerShape(percent = 50), blurRadius = 8f, lensHeight = 10f, lensAmount = 20f, shadowed = true)) {
         Text(text, style = IosType.subheadline, color = ink, modifier = Modifier.padding(horizontal = 18.dp, vertical = 10.dp))
     }
 }

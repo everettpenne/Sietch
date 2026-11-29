@@ -48,7 +48,7 @@ fun SelectCircle(selected: Boolean) {
 fun SelectionBar(modifier: Modifier, count: Int, onClear: () -> Unit, onShare: (() -> Unit)?, onCopy: (() -> Unit)?, onMove: (() -> Unit)?, onDelete: () -> Unit) {
     val ink = glassPalette().ink
     Row(modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 16.dp, vertical = 10.dp)
-        .glassSurface(RoundedCornerShape(28.dp), blurRadius = 8f, lensHeight = 20f, lensAmount = 32f)
+        .glassSurface(role = com.everettpenne.glass.GlassRole.CHROME, shape = RoundedCornerShape(28.dp), blurRadius = 8f, lensHeight = 20f, lensAmount = 32f)
         .padding(horizontal = 8.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
         GlassCircleButton(onClear, size = 40.dp, description = "Clear selection") { Icon(Icons.Rounded.Close, null, tint = ink, modifier = Modifier.size(22.dp)) }
         Text(if (count == 1) "1 selected" else "$count selected", style = IosType.subheadline.copy(fontWeight = FontWeight.SemiBold), color = ink, modifier = Modifier.padding(horizontal = 6.dp))
